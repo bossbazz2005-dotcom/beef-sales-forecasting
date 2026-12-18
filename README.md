@@ -28,5 +28,3 @@ Python (pandas, Matplotlib) for cleaning and charts. R (lm, ggplot2) for the mod
 - `notebooks/`: data checks and charts (Python)
 - `R/`: forecast model and co-payment analysis
 - `outputs/`: charts and result tables
-
-I used Claude Code (an AI assistant) for the code and to help with the analysis.
