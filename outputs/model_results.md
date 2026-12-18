@@ -21,6 +21,19 @@ Rule fixed before running: choose the lowest validation MAPE. Chosen: **Model B*
 | Oct | 31 | 17.3 | 17.2 | 97.0 |
 | Nov | 30 | 17.4 | 15.2 | 90.7 |
 
+## Extra check: what if the November change was not known?
+
+The main result sets the co-payment flag to 0 in November. I decided this after looking at the November data,
+which showed that the scheme was almost over. A real forecast made at the end of September would not have this information.
+So I ran the same model again with the flag set to 1 in November. I did not use this check to choose or change the model.
+
+| Co-payment flag | Baseline MAPE (%) | Model MAPE (%) | Model MAE as % of baseline |
+|---|---|---|---|
+| November = 0 (main result) | 17.4 | 16.2 | 93.9 |
+| November = 1 (extra check) | 17.4 | 18.0 | 99.5 |
+
+Without the November information, the gain in MAE falls from 6.1% to 0.5%, and the model's MAPE is higher than the baseline's.
+
 ## Effects in the final model
 
 % of average daily sales (Jan-Sep). Reference: Monday, days 1-5, a normal day.
@@ -47,4 +60,4 @@ Rule fixed before running: choose the lowest validation MAPE. Chosen: **Model B*
 
 - The co-payment term shows an association, not a causal effect: a nearby branch closed one day before the scheme started.
 - The branch-closure flag is not in the model: it starts one day before the co-payment flag, so the two are almost collinear.
-- The baseline uses the latest actual sales; the model uses only the calendar, so it can forecast weeks ahead.
+- The baseline uses the latest actual sales; the model uses the calendar and the co-payment flag, so it also needs to know if the scheme is still running.

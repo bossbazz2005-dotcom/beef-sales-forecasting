@@ -3,7 +3,7 @@ import pandas as pd
 
 from src.common import PERIOD_END, PERIOD_START
 
-# Counts that I checked by hand against the original files.
+# Counts from an earlier check. They must stay the same when the code changes.
 EXPECTED = {
     "days with bill data": 315,
     "valid bills (amount > 0)": 18296,

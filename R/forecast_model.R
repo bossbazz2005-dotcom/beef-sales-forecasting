@@ -85,6 +85,17 @@ test_scores <- rbind(
   score(test[test$month == 11, ], "Nov")
 )
 
+# Extra check: copayment = 0 in November was decided after looking at the
+# November data. Here November is set to 1, as if I did not know that the
+# scheme was almost over. This check is not used to choose or change the model.
+test_nov1 <- test
+test_nov1$copayment[test_nov1$month == 11] <- 1
+test_nov1$pred <- predict(fit, newdata = test_nov1)
+check_scores <- rbind(
+  score(test, "November = 0 (main result)"),
+  score(test_nov1, "November = 1 (extra check)")
+)
+
 # Coefficients as % of average daily sales, so no amounts are shown.
 average_sales <- mean(train_final$sales)
 effects <- coef(fit)[-1] / average_sales * 100
@@ -122,6 +133,9 @@ ggsave(
   "outputs/figures/07_forecast_vs_actual.png", chart,
   width = 9, height = 5, dpi = 150, bg = "white"
 )
+
+# The text in the results file relies on this result.
+stopifnot(check_scores$model_mape[2] > check_scores$baseline_mape[2])
 
 # Results file
 f1 <- function(x) formatC(x, format = "f", digits = 1)
@@ -163,6 +177,24 @@ report <- c(
     f1(test_scores$baseline_mape), f1(test_scores$model_mape), f1(test_scores$mae_pct)
   ),
   "",
+  "## Extra check: what if the November change was not known?",
+  "",
+  "The main result sets the co-payment flag to 0 in November. I decided this after looking at the November data,",
+  "which showed that the scheme was almost over. A real forecast made at the end of September would not have this information.",
+  "So I ran the same model again with the flag set to 1 in November. I did not use this check to choose or change the model.",
+  "",
+  "| Co-payment flag | Baseline MAPE (%) | Model MAPE (%) | Model MAE as % of baseline |",
+  "|---|---|---|---|",
+  sprintf(
+    "| %s | %s | %s | %s |", check_scores$period,
+    f1(check_scores$baseline_mape), f1(check_scores$model_mape), f1(check_scores$mae_pct)
+  ),
+  "",
+  sprintf(
+    "Without the November information, the gain in MAE falls from %s%% to %s%%, and the model's MAPE is higher than the baseline's.",
+    f1(100 - check_scores$mae_pct[1]), f1(100 - check_scores$mae_pct[2])
+  ),
+  "",
   "## Effects in the final model",
   "",
   "% of average daily sales (Jan-Sep). Reference: Monday, days 1-5, a normal day.",
@@ -175,7 +207,7 @@ report <- c(
   "",
   "- The co-payment term shows an association, not a causal effect: a nearby branch closed one day before the scheme started.",
   "- The branch-closure flag is not in the model: it starts one day before the co-payment flag, so the two are almost collinear.",
-  "- The baseline uses the latest actual sales; the model uses only the calendar, so it can forecast weeks ahead."
+  "- The baseline uses the latest actual sales; the model uses the calendar and the co-payment flag, so it also needs to know if the scheme is still running."
 )
 
 writeLines(report, "outputs/model_results.md")

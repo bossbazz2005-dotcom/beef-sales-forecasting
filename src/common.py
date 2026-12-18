@@ -6,8 +6,6 @@ PERIOD_START = "2026-01-01"
 PERIOD_END = "2026-11-30"  # December was not complete yet
 
 # Thai month words as the shop types them.
-# Longer words come first, and "มีค" comes before "มค",
-# so the search in find_month() never picks the wrong month.
 MONTH_WORDS = [
     ("มีนา", 3), ("มีค", 3), ("มกรา", 1), ("มค", 1), ("กุมภา", 2), ("กพ", 2),
     ("เมษา", 4), ("เม", 4), ("พฤษภา", 5), ("พค", 5), ("มิถุนา", 6), ("มิย", 6),

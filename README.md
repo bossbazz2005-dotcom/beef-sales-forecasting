@@ -12,9 +12,9 @@ This project uses real sales records from my family's beef shop in Saraburi, Tha
 ## Results
 
 - Saturday is the best day, 18% above average.
-- The two days before Songkran sold 74% and 82% more than a normal April day.
+- The two days before Songkran sold 74% and 82% more than an average April day.
 - Main branch sales were 12.7% higher in June–October than in January–May, after adjusting for calendar effects. Another branch closed and a government co-payment scheme started at almost the same time, so I cannot say which one caused it.
-- A linear regression model had 6.1% lower error than a simple baseline. This is a small gain.
+- A linear regression model had 6.1% lower error than a simple baseline. This small gain depends on knowing that the co-payment scheme was almost over in November. Without this, the gain was only about 0.5%.
 
 ![Sales by day of week](outputs/figures/02_weekday.png)
 
