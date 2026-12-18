@@ -21,6 +21,11 @@ This project uses real sales records from my family's beef shop in Saraburi, Tha
 
 More charts are in [notebooks/02_eda.ipynb](notebooks/02_eda.ipynb).
 
+## What the shop could do
+
+- Prepare more stock for Friday to Sunday, and for the two days before Songkran.
+- Order a little less on days 16–25 of the month, when sales are 6–8% below average.
+
 ## Tools
 
 Python (pandas, Matplotlib) for cleaning and charts. R (lm, ggplot2) for the model.
