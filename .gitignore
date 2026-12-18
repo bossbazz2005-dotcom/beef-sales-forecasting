@@ -1,0 +1,21 @@
+# Business data is private and never committed
+data/
+*.csv
+*.xlsx
+*.xls
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
